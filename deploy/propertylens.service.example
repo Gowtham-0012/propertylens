@@ -1,0 +1,27 @@
+[Unit]
+Description=PropertyLens local API
+After=network.target
+RequiresMountsFor=/var/lib/propertylens
+AssertPathIsMountPoint=/var/lib/propertylens
+
+[Service]
+User=propertylens
+Group=propertylens
+WorkingDirectory=/opt/propertylens/current
+EnvironmentFile=/etc/propertylens/backend.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+StateDirectory=propertylens
+StateDirectoryMode=0700
+UMask=0077
+ExecStartPre=/usr/bin/test -f /var/lib/propertylens/.propertylens-volume
+ExecStartPre=/opt/propertylens/current/.venv/bin/python -c "import os,sys; sys.exit(0 if os.environ.get('PROPERTYLENS_ORIGIN','').startswith('https://') and os.environ.get('PROPERTYLENS_DATA_DIR') == '/var/lib/propertylens' else 1)"
+ExecStart=/opt/propertylens/current/.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8011 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1 --no-access-log
+Restart=on-failure
+RestartSec=5
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

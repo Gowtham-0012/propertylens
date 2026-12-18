@@ -1,0 +1,19 @@
+.library,.account-card,.workspace-strip { color:var(--navy); font-size:13px; line-height:1.65; overflow-wrap:anywhere }
+.workspace-strip,.account-card,.library-row,.archive-view { border:1px solid var(--line); background:var(--paper); border-radius:12px }
+.workspace-strip { width:min(1040px,92%); display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:18px auto 0; padding:12px 18px }
+.workspace-strip a { text-decoration:underline; text-underline-offset:3px }
+.account-card { max-width:460px; width:92%; margin:48px auto; padding:clamp(18px,4vw,36px) }
+.account-card h1,.library-row h2,.archive-view h2 { font:500 25px var(--serif); margin:8px 0 }
+.account-card label,.account-card button { margin-top:16px }
+.account-card .button { display:flex; width:100% }
+.library-row,.archive-view { padding:clamp(16px,3vw,26px); margin:14px 0 }
+.library-row small { font-family:monospace; color:#526473 }
+.library-row p,.archive-view p { margin:7px 0 }
+.library button:disabled { opacity:.5; cursor:default }
+.library select { appearance:auto; max-width:100%; min-width:0 }
+.library .field-label { min-width:0 }
+.library .danger,.library [role=alert],.account-card [role=alert] { color:#943a27; font-weight:600 }
+.library summary { padding:12px 0; cursor:pointer; font-weight:600 }
+.library .historical-photo { max-height:65vh; max-width:100%; object-fit:contain }
+.library h3 { margin-top:18px; font-size:17px }
+@media(max-width:520px) { .library .review-metrics { grid-template-columns:repeat(2,minmax(0,1fr)) } }
