@@ -314,3 +314,4 @@ Vite forwards /api requests to FastAPI. Run npm.cmd --prefix frontend run build 
 Gemini is optional for manual review. Keep API keys in the ignored root `.env` file. Git ignores local data, uploads and reports. OneDrive may still sync these folders.
 
 On the original machine, portable Git is available via .tools\git\cmd\git.exe status.
+<!-- Automatic deployment verification -->
