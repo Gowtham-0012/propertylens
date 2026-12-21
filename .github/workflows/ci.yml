@@ -1,0 +1,58 @@
+
+name: PropertyLens CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      GEMINI_API_KEY: ""
+      GOOGLE_MAPS_SERVER_API_KEY: ""
+      PROPERTYLENS_ORIGIN: ""
+      PROPERTYLENS_DATA_DIR: ${{ runner.temp }}/propertylens-test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+
+      - name: Install Python dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run backend tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+  frontend-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install frontend dependencies
+        run: npm ci --prefix frontend
+
+      - name: Run JavaScript tests
+        run: node --test tests/arcgis.mjs
+
+      - name: Build frontend
+        run: npm --prefix frontend run build
