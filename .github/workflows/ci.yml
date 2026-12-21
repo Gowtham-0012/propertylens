@@ -19,7 +19,7 @@ jobs:
       GEMINI_API_KEY: ""
       GOOGLE_MAPS_SERVER_API_KEY: ""
       PROPERTYLENS_ORIGIN: ""
-      PROPERTYLENS_DATA_DIR: ${{ runner.temp }}/propertylens-test
+      PROPERTYLENS_DATA_DIR: /tmp/propertylens-test
 
     steps:
       - uses: actions/checkout@v4
