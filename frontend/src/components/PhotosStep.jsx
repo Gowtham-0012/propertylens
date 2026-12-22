@@ -168,6 +168,6 @@ export default function PhotosStep({ assessment, updateAssessment, onBack, onCon
       {preview && <EvidenceImage session={session} photo={preview} full />}
     </dialog>
     <p className="photo-empty">{photos.length ? 'Continue saves all details. Replacing a photo creates new evidence and clears its annotations.' : 'Add at least one processed photograph to continue.'}</p>
-    <StepFooter onBack={() => !busy && onBack()} onContinue={() => save(onContinue)} continueDisabled={busy || !photos.some(p => p.status === 'processed')} />
+    <StepFooter backDisabled={busy} onBack={() => photos.some(p => p.dirty) ? save(onBack) : onBack()} onContinue={() => save(onContinue)} continueDisabled={busy || !photos.some(p => p.status === 'processed')} />
   </div>
 }

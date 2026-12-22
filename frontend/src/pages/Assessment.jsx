@@ -22,7 +22,7 @@ const steps = [
   { title: 'Export report', caption: 'Prepare to share' },
 ]
 
-function StepNavigation({ current, onSelect }) {
+function StepNavigation({ current, onSelect, pending }) {
   return (
     <nav className="assessment-steps" aria-label="Assessment steps">
       {steps.map((step, index) => (
@@ -32,7 +32,7 @@ function StepNavigation({ current, onSelect }) {
           type="button"
           className={`assessment-step${current === index + 1 ? ' current' : ''}${current > index + 1 ? ' complete' : ''}`}
           aria-current={current === index + 1 ? 'step' : undefined}
-          disabled={index + 1 > current}
+          disabled={pending || index + 1 >= current}
           onClick={() => onSelect(index + 1)}
         >
           <span className="step-number">{current > index + 1 ? <Check size={14} /> : `0${index + 1}`}</span>
@@ -73,7 +73,7 @@ function AnalysisStep({ assessment, updateAssessment, onBack, onContinue }) {
               </figcaption>
             </figure>)}
           </div>
-          <p className="photo-empty">The address, filenames and inspection notes stay local during analysis.</p>
+          <p className="photo-empty">Gemini does not receive the address, filenames or inspection notes during analysis.</p>
         </section>
       </AnalysisPanel>
     </div>
@@ -123,6 +123,8 @@ export default function Assessment({ assessment, updateAssessment, saveAssessmen
   }
   const [stepError, setStepError] = useState('')
 
+  const [reviewPending, setReviewPending] = useState(false)
+  const pending = assessment.busy || reviewPending || assessment.photos.some(photo => photo.dirty)
   const manual = assessment.manual
 
   const provider = manual ? 'manual' : assessment.provider
@@ -161,7 +163,7 @@ export default function Assessment({ assessment, updateAssessment, saveAssessmen
     <div className="content-page assessment-page">
       <PageHeader eyebrow="PROPERTY WORKSPACE" title={assessment.propertyName || 'Property assessment'} description="Create an evidence-led record of a property's visible condition." />
       <div className="assessment-grid">
-      <StepNavigation current={currentStep} onSelect={step => !assessment.busy && goTo(step)} />
+      <StepNavigation current={currentStep} pending={pending} onSelect={goTo} />
       <div className="assessment-stage">
       {stepError && <p role="alert" className="step-error"><AlertCircle size={16} />{stepError}</p>}
       <div className="assessment-panel">
@@ -185,7 +187,7 @@ export default function Assessment({ assessment, updateAssessment, saveAssessmen
         </div>
         {currentStep === 2 && <PhotosStep assessment={assessment} updateAssessment={updateAssessment} onBack={() => goTo(1)} onContinue={() => goTo(3)} />}
         {currentStep === 3 && <AnalysisStep assessment={assessment} updateAssessment={updateAssessment} onBack={() => goTo(2)} onContinue={() => goTo(4)} />}
-        {currentStep === 4 && <ReviewStep assessment={assessment} updateAssessment={updateAssessment} onBack={() => goTo(3)} onContinue={() => goTo(5)} />}
+        {currentStep === 4 && <ReviewStep onPending={setReviewPending} assessment={assessment} updateAssessment={updateAssessment} onBack={() => goTo(3)} onContinue={() => goTo(5)} />}
         {currentStep === 5 && <ExportStep saveAssessment={saveAssessment} assessment={assessment} onBack={() => goTo(4)} />}
       </div>
       </div>

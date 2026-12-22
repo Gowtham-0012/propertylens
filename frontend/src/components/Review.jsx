@@ -124,7 +124,7 @@ function Observation({ row, doc, assessment, open, save, enlarge, busy }) {
   </article>
 }
 
-export default function ReviewStep({ assessment, updateAssessment, onBack, onContinue }) {
+export default function ReviewStep({ onPending, assessment, updateAssessment, onBack, onContinue }) {
   const [doc, setDoc] = useState(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -167,12 +167,17 @@ export default function ReviewStep({ assessment, updateAssessment, onBack, onCon
     try {
       const result = await request(session, method, path, { report_id: doc.report_id, revision: doc.revision, reviewer, ...changes })
       setDoc(result)
-      setEditor(null)
+      if (path !== '/notes') setEditor(null)
       setConfirm(false)
       updateAssessment({ reviewer })
     } catch (e) { setError(e.message) } finally { setBusy(false) }
   }
   function open(value) { setError(''); setEditor(value) }
+  const dirty = !!doc?.statistics && notes !== doc.inspector_notes
+  useEffect(() => {
+    onPending(busy || dirty)
+    return () => onPending(false)
+  }, [busy, dirty, onPending])
   const alert = error && <p role="alert" className="upload-error">{error}</p>
   useEffect(() => {
     if (!session.owner || !doc?.statistics || notes === doc.inspector_notes || busy || error) return
@@ -183,7 +188,7 @@ export default function ReviewStep({ assessment, updateAssessment, onBack, onCon
     {alert}
     {doc && <Downloads session={session} />}
     {doc && <p>Outdated report. Evidence, analysis or property details changed. {session.owner ? 'The previous version remains available in History.' : 'Regenerating replaces the earlier review and its edits.'}</p>}
-    <StepFooter onBack={onBack} onContinue={() => load(doc?.report_id)} continueDisabled={busy}
+    <StepFooter backDisabled={busy || dirty} onBack={onBack} onContinue={() => load(doc?.report_id)} continueDisabled={busy}
       continueLabel={busy ? 'Loading report...' : doc ? 'Regenerate report' : 'Retry'} />
   </div>
 
@@ -200,7 +205,6 @@ export default function ReviewStep({ assessment, updateAssessment, onBack, onCon
     includes([r.values.component, r.values.visible_observation, r.values.possible_defect, r.id, r.defect_id, r.category].join(' ')))
   const card = row => <Observation key={row.id} {...{ row, doc, assessment, open, save, busy }}
     enlarge={p => { setPhoto(p); viewer.current.showModal() }} />
-  const dirty = notes !== doc.inspector_notes
   return <div className="step-content review">
     <div className="step-title-row"><div><span className="eyebrow">STEP 04 / HUMAN REVIEW</span>
       <h2>Assessment report</h2><p>{assessment.propertyName && <strong>{assessment.propertyName} / </strong>}{assessment.reportAddress || assessment.address || location?.formatted_address} · {property_info.location_status}</p>
@@ -266,8 +270,8 @@ export default function ReviewStep({ assessment, updateAssessment, onBack, onCon
       <button className="button button-outline" onClick={() => viewer.current.close()}>Close</button>
       {photo && <EvidenceImage session={assessment.session} photo={photo} full />}
     </dialog>
-    {dirty && <p role="status">{session.owner ? 'Saving notes...' : 'Save notes before leaving to retain your changes.'}</p>}
-    <StepFooter onBack={onBack} continueDisabled={busy || dirty} onContinue={() => {
+    {dirty && <p role="status">{error ? 'Notes not saved. Retry Save notes before leaving.' : session.owner ? 'Saving notes...' : 'Save notes before leaving to retain your changes.'}</p>}
+    <StepFooter backDisabled={busy || dirty} onBack={onBack} continueDisabled={busy || dirty} onContinue={() => {
       updateAssessment({ preview: { status: doc.status, date: doc.assessment_date, summary: doc.summary } })
       onContinue()
     }} />
