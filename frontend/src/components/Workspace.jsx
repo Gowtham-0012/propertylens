@@ -28,7 +28,7 @@ export function Account({ onUser }) {
       <label className="field-label">Password<input name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} minLength={12} maxLength={256} required /></label>
       <small>At least 12 characters. Local accounts have no password recovery.</small>
       {error && <p role="alert">{error}</p>}
-      <button className="button button-primary" disabled={busy}>{register ? 'Register' : 'Sign in'}</button>
+      <button className="button button-primary" aria-busy={busy} disabled={busy}>{register ? 'Register' : 'Sign in'}</button>
     </form>
     <button className="inline-button" onClick={() => { setRegister(!register); setError('') }}>{register ? 'Use an existing account' : 'Create account'}</button>
   </section>
@@ -46,7 +46,7 @@ export function NewSaved({ label = 'New saved assessment' }) {
       navigate('/assessment/' + row.id)
     } catch (e) { setBusy(false); setError(e.message) }
   }
-  return <><button className="button button-primary" disabled={busy} onClick={create}>{label}</button>{error && <p role="alert">{error}</p>}</>
+  return <><button className="button button-primary" aria-busy={busy} disabled={busy} onClick={create}>{label}</button>{error && <p role="alert">{error}</p>}</>
 }
 
 function serialize(a) {

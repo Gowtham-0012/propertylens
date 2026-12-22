@@ -83,7 +83,7 @@ function Editor({ doc, selection, save, close, busy, error }) {
       {error && <p role="alert">{error}</p>}
       <div className="review-actions">
         <button type="button" className="button button-outline" onClick={close}>Cancel</button>
-        <button className="button button-primary" disabled={busy}>{reject ? 'Confirm rejection' : 'Save observation'}</button>
+        <button className="button button-primary" aria-busy={busy} disabled={busy}>{reject ? 'Confirm rejection' : 'Save observation'}</button>
       </div>
     </form>
   </dialog>

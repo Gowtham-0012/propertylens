@@ -104,7 +104,7 @@ function ExportStep({assessment,onBack,saveAssessment}) {
     <Downloads session={assessment.session} preview />
     {saveAssessment && <>
       <div className="workspace-strip">
-        <button className="button button-primary" disabled={saving} onClick={save}>Save Assessment</button>
+        <button className="button button-primary" aria-busy={saving} disabled={saving} onClick={save}>Save Assessment</button>
         <Link className="button button-outline" to="/history">View Report History</Link>
       </div>
       {message && <p role="status">{message}</p>}
@@ -147,13 +147,13 @@ export default function Assessment({ assessment, updateAssessment, saveAssessmen
     }
     setStepError('')
     setCurrentStep(2)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0 })
   }
 
   function goTo(step) {
     setStepError('')
     setCurrentStep(step)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0 })
   }
 
   return (

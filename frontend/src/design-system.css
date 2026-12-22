@@ -1,0 +1,175 @@
+/* Self-hosted Latin variable fonts. Licenses live alongside the assets. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f7f5ee;
+  --panel: #fdfbf6;
+  --ink: #222c24;
+  --muted: #535d50;
+  --moss: #29392d;
+  --clay: #8f492f;
+  --rule: #d9d4c8;
+  --surface: #eeece2;
+  --surface-deep: #eae9dc;
+  --on-moss: #efdbaf;
+  --control-edge: #827f71;
+  --moss-hover: #394f3e;
+  --moss-pressed: #1c291f;
+  --danger: #892f21;
+  --danger-surface: #faebe4;
+  --success: #30543c;
+  --success-surface: #e5ede1;
+  --control-radius: 4px;
+  --panel-radius: 6px;
+  --control-size: 48px;
+  --shadow: 0 2px 6px rgb(34 44 36 / 5%);
+  --serif: "Newsreader", Georgia, serif;
+  --ui: "DM Sans", system-ui, sans-serif;
+  font-family: var(--ui);
+  color: var(--ink);
+  background: var(--paper);
+  accent-color: var(--moss);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { color: var(--paper); background: var(--moss); }
+.lucide { flex-shrink: 0; stroke-width: 1.7; }
+:where(a, button, input, textarea, select, summary) { scroll-margin-block: 90px 16px; }
+body :is(a, button, input, textarea, summary, select):focus-visible {
+  outline: 3px solid var(--clay);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--panel);
+}
+:where(button, a, summary, input, textarea, select) {
+  transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--control-size);
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  font: 700 14px/1.35 var(--ui);
+  text-align: center;
+  background: var(--panel);
+  color: var(--moss);
+}
+.button-primary { color: var(--paper); background: var(--moss); }
+.button-primary:enabled:hover, a.button-primary:hover { background: var(--moss-hover); }
+.button-primary:enabled:active, a.button-primary:active { background: var(--moss-pressed); }
+.button-outline { border-color: var(--control-edge); }
+:is(.button-outline, .button-light):not(:disabled):hover { background: var(--surface); border-color: var(--moss); }
+:is(.button-outline, .button-light):not(:disabled):active { background: var(--surface-deep); }
+.button-large { padding-inline: 22px; }
+body .button:disabled, body .button[aria-disabled="true"] {
+  opacity: 1;
+  background: var(--surface);
+  color: var(--muted);
+  border-color: var(--rule);
+  cursor: not-allowed;
+}
+body .button[aria-busy="true"], body .button:has(.spin) { cursor: progress; }
+.button[aria-busy="true"]::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+:is(.inline-button, .text-link, .location-link, .footer-links a, .privacy-link a, .workspace-strip a:not(.button)):not(:disabled):hover {
+  color: var(--clay);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+:is(.inline-button, .text-link, .location-link, .footer-links a, .privacy-link a):not(:disabled):active {
+  color: var(--ink);
+}
+:where(.inline-button, .location-link, .text-link, .assessment-step, .review summary, .library summary) {
+  min-height: 44px;
+}
+:where(.review, .archive-view) summary:hover { color: var(--clay); }
+:where(.review, .archive-view) summary::marker { color: var(--clay); }
+body :is(.assessment-step, .mobile-menu-toggle, .mobile-nav-link, .map-zoom button):not(:disabled):hover {
+  background: var(--surface);
+  border-radius: var(--control-radius);
+}
+body :is(.assessment-step, .mobile-menu-toggle, .mobile-nav-link, .map-zoom button):not(:disabled):active {
+  background: var(--surface-deep);
+}
+:where(.step-content, .account-card) input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+:where(.step-content, .account-card) input[type="checkbox"]:enabled { cursor: pointer; }
+:where(.step-content, .account-card) label:has(input[type="checkbox"]:focus-visible) {
+  color: var(--clay);
+}
+:is(.field-label, .arc-input) :is(input, textarea, select):enabled:hover { border-color: var(--moss); }
+:is(.field-label, .arc-input) :is(input, textarea, select):focus { border-color: var(--clay); }
+:is(.field-label, .arc-input) :is(input, textarea, select):is(:disabled, [readonly]) {
+  background: var(--surface);
+  color: var(--muted);
+}
+:is(.field-label, .arc-input) :is(input, textarea, select):disabled { cursor: not-allowed; }
+.field-label :is(input, textarea, select):is(:user-invalid, [aria-invalid="true"]) { border-color: var(--danger); }
+:where(.step-content, .account-card, .library, .workspace-strip, .page-heading) [role="alert"]:not(:empty),
+.workspace-strip[role="alert"] {
+  padding: 10px 14px;
+  border-left: 3px solid var(--danger);
+  border-radius: var(--control-radius);
+  background: var(--danger-surface);
+  color: var(--danger);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+:where(.workspace-strip, .review, .account-card, .archive-view) [role="status"]:not(:empty) {
+  color: var(--muted);
+  font-weight: 600;
+}
+:where(.workspace-strip, .account-card, .library, .step-content) progress { accent-color: var(--moss); }
+.step-content dialog {
+  margin: auto;
+  padding: clamp(14px, 3vw, 24px);
+  max-width: 94vw;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--panel-radius);
+  box-shadow: 0 12px 36px rgb(34 44 36 / 16%);
+}
+.step-content dialog::backdrop { background: rgb(24 35 27 / 62%); }
+@media (prefers-reduced-motion: reduce) {
+  .button[aria-busy="true"]::before { animation: none; border-style: dotted; }
+}

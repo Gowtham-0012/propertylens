@@ -1,24 +1,24 @@
-.review, .review-editor { color:var(--navy); font-size:13px; line-height:1.6; overflow-wrap:anywhere }
+.review, .review-editor { color:var(--ink); font-size:15px; line-height:1.6; overflow-wrap:anywhere }
 .review h3,.review-editor h3 { font:500 23px var(--serif) }
 .review summary { cursor:pointer; font-weight:600; padding:9px 0 }
 .review-metrics,.review-tools { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); align-items:end; margin:16px 0 }
-.review-metrics>div { padding:12px; border:1px solid var(--line); background:white; border-radius:8px }
+.review-metrics>div { padding:12px; border:1px solid var(--rule); background:var(--panel); border-radius:var(--panel-radius) }
 .review-metrics strong { display:block; font:500 24px var(--serif) }
 .review-actions,.review-images { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:12px 0 }
 .review select { appearance:auto }
-.review-field { border-top:1px solid var(--line); padding:6px 0 }
+.review-field { border-top:1px solid var(--rule); padding:6px 0 }
 .review-field .inline-button { margin-left:auto }
-.review-group,.finding,.review-signoff { border:1px solid var(--line); border-radius:10px; padding:12px 18px; margin:12px 0 }
+.review-group,.finding,.review-signoff { border:1px solid var(--rule); border-radius:var(--panel-radius); padding:12px 18px; margin:12px 0 }
 .review-group>summary { font-size:16px }
-.finding { background:var(--paper) }
+.finding { background:var(--panel) }
 .finding p,.review-signoff p { margin:8px 0; white-space:pre-wrap }
 .finding h4 { font-weight:600; font-size:16px }
-.review-images img { width:108px; height:82px; object-fit:contain; background:#efeee9 }
+.review-images img { width:108px; height:82px; object-fit:contain; background:var(--surface) }
 .review-images button { font-size:11px; cursor:zoom-in }
 .review-signoff label,.review-editor label { display:block; margin:12px 0 }
 .review-signoff .field-label,.review-editor .field-label { display:flex }
 .review .review-editor { width:min(510px,94vw); max-height:88dvh; padding:22px; overflow:auto }
-.review-editor fieldset { padding:10px; border:1px solid var(--line) }
-.review-editor [role=alert] { color:#942d21 }
+.review-editor fieldset { padding:10px; border:1px solid var(--rule) }
+.review-editor [role=alert] { color:var(--danger) }
 .review .step-title-row { flex-wrap:wrap }
 .review .draft-badge { white-space:normal }

@@ -45,7 +45,7 @@ export default function Downloads({session, version, preview=false, compact=fals
       setMessage(format.toUpperCase()+' download started.')
     } catch(e){setError(e.message)} finally {setBusy('')}
   }
-  const buttons = <div className="review-actions">{['pdf','json'].map(f=><button key={f} disabled={!!busy}
+  const buttons = <div className="review-actions">{['pdf','json'].map(f=><button key={f} aria-busy={busy === f} disabled={!!busy}
         className={'button '+(f==='pdf'?'button-primary':'button-outline')} onClick={()=>download(f)}>
         {busy===f?'Preparing ':'Download '}{f.toUpperCase()}</button>)}</div>
   if(compact) return <>{buttons}{error && <p role="alert">{error}</p>}<span role="status">{message}</span></>
