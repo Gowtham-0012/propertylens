@@ -240,3 +240,19 @@ The branch remains local at `814b664`. The seven files from the History change, 
 | Scope | No server, schema, auth logic, provider code, record storage, configuration, workflow, package, CI or AWS changes. No live integration, production CSP, destructive, provider-failure or visual parity claims. |
 
 **Approval checkpoint.** Stop after Phase 2. Await explicit approval before Phase 3.
+
+## Phases 3–9 · approved local implementation
+
+The subsequent instruction authorized a local checkpoint per phase through the handoff. It supersedes the Phase 2 stopping point above. The historical inventory and baseline describe the earlier revisions.
+
+| Decision | Implemented behavior |
+| --- | --- |
+| Navigation | At 960 px and wider, show the desktop navigation. Below that, provide a menu with first-link focus, Escape dismissal, outside dismissal and route-change handling. The account footer uses the existing sign-out action. History retains its own sign-out control. |
+| Home | Use one uncropped 3:2 exterior photograph with numbered observations, a next control and an equivalent text list. All observations are labeled as sample content. The five workflow controls change explanatory text. Seven native disclosures describe the assessment areas. |
+| Assessment | Keep five gated steps. Use a vertical rail from 1024 px, with a compact horizontal sequence on smaller screens. Provide accessible step names and move focus into the stage when the step changes. Protect unsaved step edits during navigation. |
+| Auth and review | Preserve the two account form modes and password guidance. Keep manual review available without AI. An autosave of notes leaves the observation editor open. Keep review, acceptance and export controls tied to actual state. |
+| History | Keep the seven counts, filters, grid, responsive report actions and direct CSS imports. The irreversible action now uses a native modal with Cancel first and an explicit permanent action. The request still uses the existing confirmation ID. |
+| Status | Show sign-in guidance after losing a session. Distinguish a session check failure from an expired account session. Show invalid-file feedback and preserve successful uploads. Use account-based save wording and separate integration setup from connectivity. |
+| Access | Maintain 48 px primary controls and increase compact targets to 44 px. Use native keyboard controls, visible focus and system reduced motion. Continue redirecting unknown URLs to Home. No preferences, password recovery or Google Maps Settings row added. |
+
+The sample house comes from the [Unsplash source image](https://images.unsplash.com/photo-1570129477492-45c003edd2be) under the [Unsplash License](https://unsplash.com/license). The two local WebP renditions use 720 and 1440 pixel widths. Loading Home makes no photo CDN request. See [the final local handoff](redesign-handoff.md) for coverage and limitations.
