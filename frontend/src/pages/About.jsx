@@ -12,13 +12,13 @@ const principles = [
 export default function About() {
   return (
     <div className="content-page about-page">
-      <PageHeader eyebrow="ABOUT PROPERTYLENS" title="A more considered way to assess what you can see." description="PropertyLens brings property details, visual evidence and structured review into one clear workspace." />
+      <PageHeader eyebrow="ABOUT PROPERTYLENS" title="A clearer record of what you can see." description="PropertyLens brings property details, visual evidence and structured review into one clear workspace." />
       <section className="about-lead">
         <div className="about-lead-mark"><ShieldCheck size={25} /></div>
-        <div><span className="eyebrow">OUR APPROACH</span><h2>AI assistance should support good judgment—not stand in for it.</h2><p>PropertyLens is being built to help people document visible property conditions thoughtfully. The goal is a clear, editable draft with supporting photographs and a direct path to human review.</p></div>
+        <div><span className="eyebrow">OUR APPROACH</span><h2>You decide what belongs in the report.</h2><p>Document the property as you found it. Add photographs, draft observations manually or with AI assistance, then verify each finding before sharing.</p></div>
       </section>
       <section className="section about-method">
-        <div className="section-intro"><span className="eyebrow">THE METHODOLOGY</span><h2>Observations with the right context.</h2><p>Assessments begin with the property and its evidence. Each area can be recorded with a condition, notes and photographs, while unknown or not-visible conditions remain explicit.</p></div>
+        <div className="section-intro"><span className="eyebrow">Field principles</span><h2>Observations with the right context.</h2><p>Assessments begin with the property and its evidence. Each area can be recorded with a condition, notes and photographs, while unknown or not-visible conditions remain explicit.</p></div>
         <div className="principle-grid">
           {principles.map(({ title, body, icon: Icon }, index) => <article className="principle-card" key={title}><div className="principle-top"><Icon size={20} /><span>0{index + 1}</span></div><h3>{title}</h3><p>{body}</p></article>)}
         </div>

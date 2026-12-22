@@ -168,3 +168,7 @@
   .history-details dl { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 12px; }
   .history-details dl > div:nth-child(3) { border-left: none; }
 }
+
+.library .history-panel { background:var(--surface); box-shadow:none }
+.library .library-row:focus-within { border-color:var(--moss) }
+.library .archive-view { border-top:3px solid var(--moss); box-shadow:var(--shadow) }

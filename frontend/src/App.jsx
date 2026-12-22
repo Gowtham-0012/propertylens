@@ -95,7 +95,10 @@ function AppRoutes() {
           <Route index element={<Home />} />
           <Route
             path="/assessment"
-            element={user ? <div className="workspace-strip"><span>{user}</span>
+            element={user ? <div className="workspace-strip assessment-start">
+              <span className="eyebrow">Property workspace</span>
+              <h1>Start a new assessment</h1>
+              <p>Signed in as <strong>{user}</strong>. Start a saved draft with the property location, then add photos and review your findings.</p>
               <NewSaved label="Start Assessment" />
               <Link to="/history">Report history</Link>
             </div> : gate}

@@ -28,6 +28,7 @@ function StepNavigation({ current, onSelect }) {
       {steps.map((step, index) => (
         <button
           key={step.title}
+          aria-label={`Step ${index + 1}: ${step.title}`}
           type="button"
           className={`assessment-step${current === index + 1 ? ' current' : ''}${current > index + 1 ? ' complete' : ''}`}
           aria-current={current === index + 1 ? 'step' : undefined}
@@ -158,8 +159,10 @@ export default function Assessment({ assessment, updateAssessment, saveAssessmen
 
   return (
     <div className="content-page assessment-page">
-      <PageHeader eyebrow="PROPERTY WORKSPACE" title="New assessment" description="Create an evidence-led record of a property's visible condition." />
+      <PageHeader eyebrow="PROPERTY WORKSPACE" title={assessment.propertyName || 'Property assessment'} description="Create an evidence-led record of a property's visible condition." />
+      <div className="assessment-grid">
       <StepNavigation current={currentStep} onSelect={step => !assessment.busy && goTo(step)} />
+      <div className="assessment-stage">
       {stepError && <p role="alert" className="step-error"><AlertCircle size={16} />{stepError}</p>}
       <div className="assessment-panel">
         <div hidden={currentStep !== 1}>
@@ -184,6 +187,8 @@ export default function Assessment({ assessment, updateAssessment, saveAssessmen
         {currentStep === 3 && <AnalysisStep assessment={assessment} updateAssessment={updateAssessment} onBack={() => goTo(2)} onContinue={() => goTo(4)} />}
         {currentStep === 4 && <ReviewStep assessment={assessment} updateAssessment={updateAssessment} onBack={() => goTo(3)} onContinue={() => goTo(5)} />}
         {currentStep === 5 && <ExportStep saveAssessment={saveAssessment} assessment={assessment} onBack={() => goTo(4)} />}
+      </div>
+      </div>
       </div>
       <p className="assessment-footnote">{assessment.session?.owner
         ? 'Saved to your account until deletion. Earlier versions retain removed evidence.'

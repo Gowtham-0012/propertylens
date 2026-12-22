@@ -19,18 +19,18 @@ export function Account({ onUser }) {
     } catch (e) { setError(e.message) } finally { setBusy(false) }
   }
   return <section className="account-card">
-    <span className="eyebrow">PRIVATE WORKSPACE</span>
-    <h1>{register ? 'Create a local account' : 'Sign in to PropertyLens'}</h1>
-    <p>Save assessments to your account and resume them later. Saved evidence and previous versions remain until you delete the assessment.</p>
+    <span className="eyebrow">PropertyLens / Private workspace</span>
+    <h1>{register ? 'Create your account' : 'Sign in to PropertyLens'}</h1>
+    <p>Keep photos, notes and report versions together. Sign in to resume an assessment or open Report History.</p>
     <form onSubmit={submit}>
-      <label className="field-label">Username<input name="username" autoComplete="username" required pattern="[a-zA-Z0-9_.\-]{3,48}" minLength={3} maxLength={48} /></label>
-      <small>3 to 48 letters, numbers, periods, underscores or hyphens.</small>
-      <label className="field-label">Password<input name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} minLength={12} maxLength={256} required /></label>
-      <small>At least 12 characters. Local accounts have no password recovery.</small>
+      <label className="field-label">Username<input name="username" aria-describedby="username-guide" autoComplete="username" required pattern="[a-zA-Z0-9_.\-]{3,48}" minLength={3} maxLength={48} /></label>
+      <small id="username-guide">3 to 48 letters, numbers, periods, underscores or hyphens.</small>
+      <label className="field-label">Password<input name="password" aria-describedby="password-guide" type="password" autoComplete={register ? 'new-password' : 'current-password'} minLength={12} maxLength={256} required /></label>
+      <small id="password-guide">At least 12 characters. Local accounts have no password recovery.</small>
       {error && <p role="alert">{error}</p>}
       <button className="button button-primary" aria-busy={busy} disabled={busy}>{register ? 'Register' : 'Sign in'}</button>
     </form>
-    <button className="inline-button" onClick={() => { setRegister(!register); setError('') }}>{register ? 'Use an existing account' : 'Create account'}</button>
+    <button className="inline-button" disabled={busy} onClick={() => { setRegister(!register); setError('') }}>{register ? 'Use an existing account' : 'Create account'}</button>
   </section>
 }
 
@@ -114,7 +114,7 @@ export function SavedAssessment({ id, user, initial }) {
       revision.current = row.revision
       previous.current = serialize(item)
       setDraft(item)
-      setStatus('Saved locally')
+      setStatus('Saved to account')
     }).catch(e => active && setError(e.message))
     return () => { active = false }
   }, [id])
@@ -123,7 +123,7 @@ export function SavedAssessment({ id, user, initial }) {
   useEffect(() => {
     pending.current = null
     if (!payload) return
-    if (payload === previous.current) { setStatus(error ? "Save failed" : "Saved locally"); return }
+    if (payload === previous.current) { setStatus(error ? "Save failed" : "Saved to account"); return }
     setStatus('Saving...')
     let sent = false
     function persist() {
@@ -133,7 +133,7 @@ export function SavedAssessment({ id, user, initial }) {
       queue.current = queue.current.then(async () => {
         const row = await api(path, 'PATCH', { ...JSON.parse(payload), revision: revision.current })
         revision.current = row.revision
-        if (previous.current === payload) { setStatus('Saved locally'); setError('') }
+        if (previous.current === payload) { setStatus('Saved to account'); setError('') }
       }).catch(e => { setStatus('Save failed'); setError(e.message) })
     }
     const timer = setTimeout(persist, 350)

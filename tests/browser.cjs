@@ -219,7 +219,7 @@ for(const width of process.env.PL_WIDTHS.split(',').map(Number)){
  await l('.photo-preview img').waitFor()
  await l('.photo-card textarea').fill('Saved metadata')
  await p.getByText('Photo edits pending').waitFor()
- await p.getByText('Saved locally').waitFor()
+ await p.getByText('Saved to account').waitFor()
  await p.reload()
  await l('.photo-preview img').waitFor()
  assert.equal(await l('.photo-card textarea').inputValue(),'Saved metadata')
