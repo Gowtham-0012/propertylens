@@ -55,7 +55,6 @@ function AppRoutes() {
   }
   const [backendStatus, setBackendStatus] = useState('Checking')
   const [assessment, setAssessment] = useState(initialAssessment)
-  const [preferences, setPreferences] = useState({ reduceMotion: false, compactLayout: false })
 
   useEffect(() => {
     let active = true
@@ -77,12 +76,6 @@ function AppRoutes() {
       window.clearInterval(timer)
     }
   }, [])
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('reduce-motion', preferences.reduceMotion)
-    document.documentElement.classList.toggle('compact-layout', preferences.compactLayout)
-    return () => document.documentElement.classList.remove('reduce-motion', 'compact-layout')
-  }, [preferences])
 
   const updateAssessment = (updates) => {
     setAssessment(current => {
@@ -110,7 +103,7 @@ function AppRoutes() {
           <Route path="/assessment/:id" element={user ? <SavedRoute key={user} user={user} /> : gate} />
           <Route path="/history" element={user ? <History key={user} user={user} logout={logout} /> : gate} />
           <Route path="/about" element={<About />} />
-          <Route path="/settings" element={<Settings backendStatus={backendStatus} preferences={preferences} setPreferences={setPreferences} />} />
+          <Route path="/settings" element={<Settings backendStatus={backendStatus} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
