@@ -5,7 +5,7 @@ import Downloads from '../components/Downloads'
 import ReviewStep from '../components/Review'
 import { AnalysisPanel } from '../components/Analysis'
 import PhotosStep, { EvidenceImage } from '../components/PhotosStep'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   AlertCircle, Check, Download, FileJson,
   FileText, ImagePlus, MapPin, Printer, RotateCcw, Sparkles,
@@ -117,6 +117,12 @@ function ExportStep({assessment,onBack,saveAssessment}) {
 
 export default function Assessment({ assessment, updateAssessment, saveAssessment }) {
   const [currentStep, setLocalStep] = useState(assessment.step || 1)
+  const stage = useRef(null)
+  const previousStep = useRef(currentStep)
+  useEffect(() => {
+    if (previousStep.current !== currentStep) stage.current.focus({ preventScroll: true })
+    previousStep.current = currentStep
+  }, [currentStep])
   function setCurrentStep(step) {
     setLocalStep(step)
     if (assessment.session?.owner) updateAssessment({ step })
@@ -164,7 +170,7 @@ export default function Assessment({ assessment, updateAssessment, saveAssessmen
       <PageHeader eyebrow="PROPERTY WORKSPACE" title={assessment.propertyName || 'Property assessment'} description="Create an evidence-led record of a property's visible condition." />
       <div className="assessment-grid">
       <StepNavigation current={currentStep} pending={pending} onSelect={goTo} />
-      <div className="assessment-stage">
+      <div className="assessment-stage" ref={stage} tabIndex={-1} role="region" aria-label={steps[currentStep - 1].title}>
       {stepError && <p role="alert" className="step-error"><AlertCircle size={16} />{stepError}</p>}
       <div className="assessment-panel">
         <div hidden={currentStep !== 1}>

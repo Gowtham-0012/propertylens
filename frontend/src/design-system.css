@@ -178,3 +178,22 @@ body :is(.assessment-step, .mobile-menu-toggle, .mobile-nav-link, .map-zoom butt
 @media (prefers-reduced-motion: reduce) {
   .button[aria-busy="true"]::before { animation: none; border-style: dotted; }
 }
+
+/* Keep the visual controls compact while reserving room for touch and focus. */
+.brand,.nav-link,.page-main :is(button,summary,.privacy-link a,.workspace-strip a,.settings-help a):not(.button) {
+  min-width:44px;
+  min-height:44px;
+}
+.nav-link { justify-content:center }
+.page-main :is(.privacy-link a,.workspace-strip a,.settings-help a) { display:inline-flex; align-items:center }
+.page-main :is(.evidence-fields,.privacy-box,.photo-card,.assessment-stage,.review-images) { overflow-wrap:anywhere; min-width:0 }
+.page-main label:has(input[type=checkbox]) { min-height:44px; padding-block:9px; cursor:pointer }
+.page-main :is(button,a,summary,input,select,textarea) { scroll-margin-block:100px 22px }
+body .sample-image button:focus-visible,body .closing-cta a:focus-visible {
+  outline:3px solid var(--panel);
+  box-shadow:0 0 0 8px var(--moss);
+}
+@media(max-width:760px) {
+  .page-main :is(.history-filters,.assessment-stage,.review-tools) :is(select,input:not([type=checkbox]),textarea) { font-size:16px }
+  .assessment-step .step-number { flex-shrink:0 }
+}
