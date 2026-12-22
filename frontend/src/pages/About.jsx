@@ -5,7 +5,7 @@ import PageHeader from '../components/PageHeader'
 const principles = [
   { title: 'Evidence before conclusions', body: 'Observations should be traceable to visible evidence. A photograph can provide context, but it does not reveal what is concealed behind surfaces.', icon: Eye },
   { title: 'A consistent method', body: 'A structured review across property areas helps organize what is visible, what needs attention and what cannot be assessed from the available evidence.', icon: BookOpenCheck },
-  { title: 'Privacy by intention', body: 'Guest photos expire after 24 hours of inactivity. Saved assessments stay on this computer until deleted. Sending evidence to Google Gemini requires separate consent.', icon: Fingerprint },
+  { title: 'Privacy by intention', body: 'Guest photos expire after 24 hours of inactivity. Saved assessments remain in your account until deleted. Sending evidence to Google Gemini requires separate consent.', icon: Fingerprint },
   { title: 'Professional verification', body: 'AI may miss context or misinterpret a scene. A qualified person should inspect the property and verify any findings before relying on them.', icon: UserRoundCheck },
 ]
 

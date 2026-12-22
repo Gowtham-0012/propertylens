@@ -21,7 +21,7 @@ export function Account({ onUser }) {
   return <section className="account-card">
     <span className="eyebrow">PRIVATE WORKSPACE</span>
     <h1>{register ? 'Create a local account' : 'Sign in to PropertyLens'}</h1>
-    <p>Save assessments on this computer and resume after restarting. Saved evidence and previous versions remain until you delete the assessment.</p>
+    <p>Save assessments to your account and resume them later. Saved evidence and previous versions remain until you delete the assessment.</p>
     <form onSubmit={submit}>
       <label className="field-label">Username<input name="username" autoComplete="username" required pattern="[a-zA-Z0-9_.\-]{3,48}" minLength={3} maxLength={48} /></label>
       <small>3 to 48 letters, numbers, periods, underscores or hyphens.</small>

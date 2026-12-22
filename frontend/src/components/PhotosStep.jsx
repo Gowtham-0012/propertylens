@@ -123,7 +123,7 @@ export default function PhotosStep({ assessment, updateAssessment, onBack, onCon
       <div className="privacy-box">
         <strong>Private evidence</strong>
         <p>Photographs may contain sensitive information. Avoid faces, personal documents and unnecessary private details.
-          {session?.owner ? 'Saved photos and previous versions stay on this computer until you delete the assessment.' : 'Guest photos expire after 24 hours of inactivity.'} Only separately authorized analysis sends optimized photos, evidence IDs, categories and descriptions to Google Gemini.</p>
+          {session?.owner ? 'Saved photos and previous versions remain in your account until you delete the assessment.' : 'Guest photos expire after 24 hours of inactivity.'} Only separately authorized analysis sends optimized photos, evidence IDs, categories and descriptions to Google Gemini.</p>
         <label><input type="checkbox" checked={!!consent} onChange={e => updateAssessment({ consent: e.target.checked, photoError: '' })} /> I have permission to upload these photographs.</label>
       </div>
       <div className={'dropzone' + (dragging ? ' dragging' : '')}

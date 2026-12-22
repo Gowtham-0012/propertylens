@@ -191,7 +191,10 @@ for(const width of process.env.PL_WIDTHS.split(',').map(Number)){
  }
  await credentials()
  await click('Register')
- await click('New saved assessment')
+ await l('.library .empty-state').waitFor()
+ assert.equal(await l('.history-summary dd').count(),7)
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ await click('New Assessment')
  if(process.env.PL_ARC_TEST==='1'){
    await p.route('https://geocode-api.arcgis.com/**',r=>r.fulfill({json:{candidates:[{address:'Transient Esri label',location:{x:23.123456,y:30}}]}}))
    const sent=[]
@@ -250,6 +253,8 @@ for(const width of process.env.PL_WIDTHS.split(',').map(Number)){
  await credentials()
  await click('Sign in')
  await l('.library-row').waitFor()
+ assert.equal(await l('.history-summary').evaluate(el=>getComputedStyle(el).display),'grid')
+ assert.equal(await l('.history-filters').evaluate(el=>getComputedStyle(el).display),'grid')
  await l('.library input[type=search]').fill('Recovery Avenue')
  await click('View versions')
  await l('.archive-view img').first().waitFor()

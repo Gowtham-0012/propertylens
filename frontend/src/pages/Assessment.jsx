@@ -186,7 +186,7 @@ export default function Assessment({ assessment, updateAssessment, saveAssessmen
         {currentStep === 5 && <ExportStep saveAssessment={saveAssessment} assessment={assessment} onBack={() => goTo(4)} />}
       </div>
       <p className="assessment-footnote">{assessment.session?.owner
-        ? 'Saved on this computer until deletion. Earlier versions retain removed evidence.'
+        ? 'Saved to your account until deletion. Earlier versions retain removed evidence.'
         : 'Temporary draft. Refreshing clears access. Guest photos expire after 24 hours of inactivity.'}</p>
     </div>
   )
