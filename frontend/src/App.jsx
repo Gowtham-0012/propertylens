@@ -2,7 +2,7 @@ import { defaultProvider } from './services/arcgis'
 import { api } from './services/library'
 import { Account, SavedAssessment, NewSaved } from './components/Workspace'
 import './library.css'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { BrowserRouter, useParams, Link, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
@@ -32,10 +32,35 @@ function SavedRoute({ user }) {
 
 function AppRoutes() {
   const [user, setUser] = useState(undefined)
+  const [expired, setExpired] = useState(false)
+  const [unavailable, setUnavailable] = useState(false)
+  const generation = useRef(0)
+  function identify(name) {
+    generation.current++
+    setExpired(false)
+    setUnavailable(false)
+    setUser(name)
+  }
   useEffect(() => {
     let active = true
-    const check = () => api('auth/me').then(r => active && setUser(r.username)).catch(() => active && setUser(null))
-    const clear = () => setUser(null)
+    const clear = () => {
+      generation.current++
+      setExpired(true)
+      setUser(null)
+    }
+    async function check() {
+      const request = ++generation.current
+      try {
+        const { username } = await api('auth/me')
+        if (!active || generation.current !== request) return
+        setUnavailable(false)
+        if (username) setExpired(false)
+        else if (user) setExpired(true)
+        setUser(username)
+      } catch {
+        if (active && generation.current === request) setUnavailable(true)
+      }
+    }
     check()
     const timer = setInterval(check, 30000)
     window.addEventListener('session-ended', clear)
@@ -46,11 +71,15 @@ function AppRoutes() {
       window.removeEventListener('session-ended', clear)
       window.removeEventListener('focus', check)
     }
-  }, [])
-  const gate = user === undefined ? <p>Checking session...</p> : <Account onUser={setUser} />
+  }, [user])
+  const gate = user === undefined
+    ? <div className="workspace-strip" role="status">{unavailable
+      ? <>Unable to check your session. <button className="inline-button" onClick={() => window.location.reload()}>Retry</button></>
+      : 'Checking your session…'}</div>
+    : <Account onUser={identify} expired={expired} />
   async function logout() {
     await api('auth/logout', 'POST')
-    setUser(null)
+    identify(null)
     setAssessment(initialAssessment)
   }
   const [backendStatus, setBackendStatus] = useState('Checking')

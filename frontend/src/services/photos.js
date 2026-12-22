@@ -30,7 +30,7 @@ export function upload(session, file, replace, progress) {
     }
     xhr.onload = () => xhr.status === 201 ? resolve(xhr.response)
       : reject(new Error(xhr.response?.detail || 'Upload rejected.'))
-    xhr.onerror = xhr.ontimeout = () => reject(new Error('Check the local server connection.'))
+    xhr.onerror = xhr.ontimeout = () => reject(new Error('Check the server connection and try again.'))
     xhr.send(data)
   })
 }

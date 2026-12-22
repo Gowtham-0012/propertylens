@@ -1,5 +1,5 @@
 import Downloads from '../components/Downloads'
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Archive, ArchiveRestore, Building2, CircleCheck, Clock3, Files, FilePenLine, ListChecks, MapPin, Plus, RefreshCw, Trash2 } from 'lucide-react'
 import '../components/review.css'
@@ -11,6 +11,26 @@ import { api } from '../services/library'
 const states = ['Draft', 'AI-generated draft', 'Under review', 'Reviewed', 'Approved', 'Outdated']
 const initial = { q: '', status: '', start: '', end: '', archived: false, page: 1, sort: 'recent' }
 const when = time => new Date(time * 1000).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+
+function DeleteConfirmation({ row, cancel, busy, remove, error }) {
+  const dialog = useRef(null)
+  useEffect(() => {
+    const element = dialog.current
+    element.showModal()
+    return () => element.close()
+  }, [])
+  return <dialog ref={dialog} aria-labelledby="delete-title" aria-describedby="delete-warning"
+    className="delete-dialog" onCancel={event => { event.preventDefault(); if (!busy) cancel() }}>
+    <h2 id="delete-title">Delete this assessment?</h2>
+    <p>{row.property_name || row.report_address || row.id}</p>
+    <p id="delete-warning">Permanently remove this assessment, all photos, approvals and versions? This cannot be undone.</p>
+    {error && <p role="alert">{error}</p>}
+    <div className="review-actions">
+      <button className="button button-outline" disabled={busy} onClick={cancel}>Cancel</button>
+      <button className="danger" disabled={busy} aria-busy={busy} onClick={remove}>Delete permanently</button>
+    </div>
+  </dialog>
+}
 
 function Versions({ row, close }) {
   const [items, setItems] = useState([])
@@ -175,14 +195,11 @@ export default function History({ user, logout }) {
           </div>
           <div className="history-secondary">
             <button disabled={busy} onClick={() => action(row)}>{row.archived ? <><ArchiveRestore size={15} aria-hidden="true" />Restore</> : <><Archive size={15} aria-hidden="true" />Archive</>}</button>
-            <button className="danger" onClick={() => confirm(row.id)}><Trash2 size={15} aria-hidden="true" />Delete</button>
+            <button className="danger" disabled={busy} onClick={() => { fail(''); confirm(row.id) }}><Trash2 size={15} aria-hidden="true" />Delete</button>
           </div>
         </div>
-        {deleting === row.id && <section role="alert">
-          <p>Permanently remove this assessment, all photos, approvals and versions? This cannot be undone.</p>
-          <div className="review-actions"><button className="button button-outline" onClick={() => confirm(null)}>Cancel</button>
-            <button className="danger" disabled={busy} onClick={() => action(row, true)}>Delete permanently</button></div>
-        </section>}
+        {deleting === row.id && <DeleteConfirmation row={row} busy={busy} error={error}
+          cancel={() => confirm(null)} remove={() => action(row, true)} />}
       </article>)}
       {data?.count > 8 && <div className="history-pagination">
         <button disabled={filters.page === 1} onClick={() => change({page: filters.page-1})}>Previous</button>

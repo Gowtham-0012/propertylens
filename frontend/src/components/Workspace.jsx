@@ -4,7 +4,7 @@ import { api } from '../services/library'
 import { lazy } from 'react'
 const Assessment = lazy(() => import('../pages/Assessment'))
 
-export function Account({ onUser }) {
+export function Account({ onUser, expired }) {
   const [register, setRegister] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -22,6 +22,7 @@ export function Account({ onUser }) {
     <span className="eyebrow">PropertyLens / Private workspace</span>
     <h1>{register ? 'Create your account' : 'Sign in to PropertyLens'}</h1>
     <p>Keep photos, notes and report versions together. Sign in to resume an assessment or open Report History.</p>
+    {expired && <p role="alert">Your session ended. Sign in again to open your saved work.</p>}
     <form onSubmit={submit}>
       <label className="field-label">Username<input name="username" aria-describedby="username-guide" autoComplete="username" required pattern="[a-zA-Z0-9_.\-]{3,48}" minLength={3} maxLength={48} /></label>
       <small id="username-guide">3 to 48 letters, numbers, periods, underscores or hyphens.</small>
@@ -115,7 +116,7 @@ export function SavedAssessment({ id, user, initial }) {
       previous.current = serialize(item)
       setDraft(item)
       setStatus('Saved to account')
-    }).catch(e => active && setError(e.message))
+    }).catch(e => active && (setStatus("Unable to open assessment"), setError(e.message)))
     return () => { active = false }
   }, [id])
 

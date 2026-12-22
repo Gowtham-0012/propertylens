@@ -172,3 +172,9 @@
 .library .history-panel { background:var(--surface); box-shadow:none }
 .library .library-row:focus-within { border-color:var(--moss) }
 .library .archive-view { border-top:3px solid var(--moss); box-shadow:var(--shadow) }
+
+.delete-dialog { width:min(460px,100% - 36px); margin:auto; padding:clamp(20px,4vw,32px); border:1px solid var(--rule); border-radius:var(--panel-radius); background:var(--panel); color:var(--ink); overflow-wrap:anywhere }
+.delete-dialog::backdrop { background:rgb(20 31 23 / 58%) }
+.delete-dialog h2 { margin:0; font:500 32px/1.15 var(--serif) }
+.delete-dialog .danger { padding:12px 16px; min-height:48px; background:var(--danger-surface); border:1px solid currentColor; border-radius:5px }
+.delete-dialog .danger:hover { text-decoration:underline }

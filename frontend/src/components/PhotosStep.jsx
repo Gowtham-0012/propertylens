@@ -137,8 +137,11 @@ export default function PhotosStep({ assessment, updateAssessment, onBack, onCon
         <small>JPG, JPEG, PNG or WebP · 10 MB each · 10 images maximum</small>
       </div>
       {progress && <div role="status" className="privacy-box">{progress.name} · {progress.percent === 100 ? 'Processing...' : progress.percent + '%'}
-        <progress value={progress.percent} max="100" /></div>}
-      {assessment.photoError && <p className="upload-error" role="alert">{assessment.photoError}</p>}
+        <progress aria-label="Uploading photograph" value={progress.percent} max="100" /></div>}
+      {assessment.photoError && <div className="upload-error" role="alert">{assessment.photoError}
+        <p>Check the file and your connection, then retry. Successfully uploaded photos are listed below.</p>
+        <button className="inline-button" onClick={() => updateAssessment({ photoError: '' })}>Dismiss</button>
+      </div>}
       <div className="photo-grid">
         {photos.map(p => <article key={p.id} className="photo-card">
           <div className="photo-preview">
