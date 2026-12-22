@@ -22,6 +22,8 @@
 }
 
 :root {
+  --inset: 56px;
+  --page-width: min(1360px, 100% - 2 * var(--inset));
   --paper: #f7f5ee;
   --panel: #fdfbf6;
   --ink: #222c24;
@@ -53,6 +55,9 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
+
+@media (max-width: 1279px) { :root { --inset: 36px; } }
+@media (max-width: 639px) { :root { --inset: 20px; } }
 
 ::selection { color: var(--paper); background: var(--moss); }
 .lucide { flex-shrink: 0; stroke-width: 1.7; }

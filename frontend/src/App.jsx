@@ -91,7 +91,7 @@ function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<Layout backendStatus={backendStatus} />}>
+        <Route element={<Layout backendStatus={backendStatus} user={user} logout={logout} />}>
           <Route index element={<Home />} />
           <Route
             path="/assessment"

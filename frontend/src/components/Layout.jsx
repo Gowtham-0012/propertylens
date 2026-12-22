@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { ArrowUpRight, House, Menu, X } from 'lucide-react'
 
@@ -19,8 +19,59 @@ function Brand({ compact = false }) {
   )
 }
 
-export default function Layout({ backendStatus }) {
-  const { pathname } = useLocation()
+export default function Layout({ backendStatus, user, logout }) {
+  const { pathname, key } = useLocation()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [signingOut, setSigningOut] = useState(false)
+  const [error, setError] = useState('')
+  const toggle = useRef(null)
+  const menu = useRef(null)
+  const main = useRef(null)
+  const previous = useRef(key)
+
+  async function signOut() {
+    setError('')
+    setSigningOut(true)
+    try { await logout() }
+    catch (e) { setError(e.message) }
+    finally { setSigningOut(false) }
+  }
+
+  useEffect(() => {
+    if (previous.current === key) return
+    previous.current = key
+    setMenuOpen(false)
+    setError('')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    main.current.focus({ preventScroll: true })
+  }, [key])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const breakpoint = window.matchMedia('(min-width: 960px)')
+    const close = () => setMenuOpen(false)
+    const outside = event => {
+      if (!menu.current?.contains(event.target) && !toggle.current?.contains(event.target)) close()
+    }
+    const escape = event => {
+      if (event.key === 'Escape') {
+        close()
+        toggle.current.focus()
+      }
+    }
+    menu.current.querySelector('a').focus()
+    document.addEventListener('keydown', escape)
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    breakpoint.addEventListener('change', close)
+    return () => {
+      document.removeEventListener('keydown', escape)
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+      breakpoint.removeEventListener('change', close)
+    }
+  }, [menuOpen])
+
   useEffect(() => {
     const page = navigation.find(item => item.to === pathname)?.label || 'Assessment'
     const publicPage = pathname === '/' || pathname === '/about'
@@ -29,9 +80,7 @@ export default function Layout({ backendStatus }) {
     document.querySelector('meta[name="description"]').content = publicPage
       ? 'Document visible property conditions, review evidence and prepare assessment reports with PropertyLens.'
       : 'Private PropertyLens workspace.'
-    setMenuOpen(false)
   }, [pathname])
-  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <>
@@ -56,7 +105,7 @@ export default function Layout({ backendStatus }) {
           </Link>
           <button
             type="button"
-            className="mobile-menu-toggle"
+            className="mobile-menu-toggle" ref={toggle} aria-controls={menuOpen ? 'mobile-navigation' : undefined}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
@@ -65,7 +114,7 @@ export default function Layout({ backendStatus }) {
           </button>
         </div>
         {menuOpen && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
+          <nav className="mobile-nav" id="mobile-navigation" ref={menu} aria-label="Mobile navigation">
             {navigation.map((item) => (
               <NavLink
                 key={item.to}
@@ -83,22 +132,27 @@ export default function Layout({ backendStatus }) {
           </nav>
         )}
       </header>
-      <main className="page-main" id="content" tabIndex={-1}><Suspense fallback={<p role="status">Loading workspace...</p>}><Outlet /></Suspense></main>
+      <main ref={main} className="page-main" id="content" tabIndex={-1}><Suspense fallback={<p role="status">Loading workspace...</p>}><Outlet /></Suspense></main>
       <footer className="site-footer">
         <div className="footer-main">
           <div className="footer-brand">
             <Brand />
-            <p>A considered view of property condition, grounded in evidence.</p>
+            <p>A field record for property inspections.</p>
           </div>
           <div className="footer-links">
             <Link to="/about">About PropertyLens</Link>
             <Link to="/settings">Privacy & settings</Link>
             <Link to="/assessment">Start an assessment</Link>
+            {user ? <>
+              <Link to="/history" className="account-link">Signed in as {user}</Link>
+              {pathname !== '/history' && <button className="inline-button" disabled={signingOut} aria-busy={signingOut} onClick={signOut}>Sign out</button>}
+            </> : user === null && <Link to="/history">Account access</Link>}
+            {error && <p role="alert">{error}</p>}
           </div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} PropertyLens</span>
-          <span className="footer-disclaimer">AI-assisted drafts are not a substitute for a licensed property inspection.</span>
+          <span className="footer-disclaimer">A PropertyLens report is not a substitute for a licensed property inspection.</span>
           <span className="backend-indicator"><i className={backendStatus === 'Connected' ? 'indicator-on' : ''} /> API {backendStatus}</span>
         </div>
       </footer>
